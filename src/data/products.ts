@@ -1,208 +1,146 @@
-import wpcPanelImage from '../image/wpc-panel.jpg'
-import soffitPanelImage from '../image/soffit-panel.jpg'
-import stonePanelImage from '../image/stone-panel.jpg'
-import steelRoofingImage from '../image/Stone Coated Steel Roofing.jpg'
-import polygraniteImage from '../image/polygranite.jpg'
+import wpcPanel from '../image/wpc-panel.webp'
+import soffitPanel from '../image/soffit-panel.webp'
+import stonePanel from '../image/stone-panel.webp'
+import steelRoofing from '../image/stone-coated-steel-roofing.webp'
+import polygranite from '../image/polygranite.webp'
+import pvc from '../image/pvc.webp'
+import flooring from '../image/floor.webp'
+import decorMarble from '../image/image1.webp'
+import decorOak from '../image/image2.webp'
+import decorCharcoal from '../image/image3.webp'
 
-import DecorativePanels1 from '../image/image2.jpg'
-import DecorativePanels2 from '../image/image1.jpg'
-import DecorativePanels3 from '../image/image3.jpg'
+import heroLiving from '../image/hero/hero4.webp'
+import heroKitchen from '../image/hero/pexels-the-ghazi-2152398165-33314763.webp'
+import heroPanelling from '../image/hero/pexels-ranamatloob567-35189707.webp'
+import heroDining from '../image/hero/hero3.webp'
 
-import pvc from '../image/pvc.png'            
-
-import Flooring from '../image/floor.jpg'
-
-
-export type ProductCategory = {
-  id: string
-  name: string
-  description: string
-  icon: 'wpcPanel' | 'soffit' | 'stonePanel' | 'glue' | 'steelRoofing' | 'bamboo'
-  image: string
-}
-
-export const productRange: ProductCategory[] = [
-  {
-    id: 'wpc-exterior-panel',
-    name: 'WPC Exterior Panel',
-    description: 'Weather-resistant wood-plastic composite panels built for exterior cladding and facades.',
-    icon: 'wpcPanel',
-    image: wpcPanelImage,
-  },
-  {
-    id: 'soffit-panel',
-    name: 'Soffit Panel',
-    description: 'Ventilated soffit panels that protect eaves while keeping air flowing freely.',
-    icon: 'soffit',
-    image: soffitPanelImage,
-  },
-  {
-    id: 'stone-panel',
-    name: 'Stone Panel',
-    description: 'Lightweight decorative stone-finish panels for striking interior and exterior walls.',
-    icon: 'stonePanel',
-    image: stonePanelImage,
-  },
-  {
-    id: 'glue',
-    name: 'Glue',
-    description: 'High-strength adhesives formulated for reliable panel and board installation.',
-    icon: 'glue',
-    image: 'https://picsum.photos/seed/glue-product/600/400',
-  },
-  {
-    id: 'stone-coated-steel-roofing',
-    name: 'Stone Coated Steel Roofing',
-    description: 'Durable stone-coated steel roofing sheets that pair strength with style.',
-    icon: 'steelRoofing',
-    image: steelRoofingImage,
-  },
-  {
-    id: 'bamboo-charcoal-panel',
-    name: 'Bamboo Charcoal Panel',
-    description: 'Eco-friendly bamboo charcoal panels with natural antibacterial properties.',
-    icon: 'bamboo',
-    image: 'https://picsum.photos/seed/bamboo-charcoal-panel/600/400',
-  },
+// ---- home hero slideshow ----------------------------------------------------
+export const heroPhotos = [
+  { src: heroLiving, alt: 'Living room with black marble feature wall and wood door panels' },
+  { src: heroKitchen, alt: 'Warm wood kitchen with stone island' },
+  { src: heroPanelling, alt: 'Charcoal and walnut wall panelling with pendant light' },
+  { src: heroDining, alt: 'Dining nook with fluted wood partition' },
 ]
 
-export type Product = {
+// ---- scroll showcase ---------------------------------------------------------
+// Products in pairs: [left, right]. Pair k sits in the top slots at state k.
+export type ShowcaseItem = { img: string; tag: string; name: [string, string] }
+
+export const showcase: ShowcaseItem[] = [
+  { img: wpcPanel, tag: 'WPC Panels', name: ['WPC Exterior Panel', 'Weather-resistant cladding'] },
+  { img: soffitPanel, tag: 'Soffit Panel', name: ['ARKCEIL Soffit Panel', 'Ventilated eaves'] },
+  { img: stonePanel, tag: 'Stone Panel', name: ['Stone Panel', 'Lightweight stone finish'] },
+  { img: steelRoofing, tag: 'Roofing', name: ['Stone Coated Steel', 'Roofing sheets'] },
+  { img: polygranite, tag: 'Polygranite', name: ['Polygranite Sheet', 'Luxury collection'] },
+  { img: pvc, tag: 'PVC Partition', name: ['PVC Partition', 'Wood-finish panels'] },
+  { img: decorMarble, tag: 'Decorative Panels', name: ['Estella Decor', 'Decorative panels'] },
+  { img: flooring, tag: 'Flooring', name: ['SPC & Herringbone', 'Flooring'] },
+]
+
+/** The showcase card that grows into the detail view. */
+export const FEATURED = 6
+/** Catalogue id the detail view's "Add to enquiry list" adds. */
+export const FEATURED_ID = 'dec'
+
+// The three Estella Decor looks the detail view steps through
+export const colours = [
+  { label: 'Marble', hero: decorMarble, name: 'Estella Decor - Marble' },
+  { label: 'Oak flute', hero: decorOak, name: 'Estella Decor - Oak flute' },
+  { label: 'Charcoal flute', hero: decorCharcoal, name: 'Estella Decor - Charcoal flute' },
+]
+
+// ---- catalogue ---------------------------------------------------------------
+// To add a product, copy one entry and change it.
+const CATALOGUE_BASE = 'https://pub-9bd40650e53a466d8ed4409c60275882.r2.dev/vishal-enterprise-catlogue/'
+export const catalogueUrl = (file: string) => CATALOGUE_BASE + encodeURIComponent(file)
+
+export type CatalogueProduct = {
   id: string
+  cat: string
   name: string
-  category: string
-  finish: string
-  downloadUrl: string
-  image?: string
+  img: string
+  more?: string[]
+  desc: string
+  /** [label, pdf filename] */
+  docs: [string, string][]
 }
 
-const CATALOGUE_ASSET_BASE =
-  'https://pub-9bd40650e53a466d8ed4409c60275882.r2.dev/vishal-enterprise-catlogue'
-
-const asset = (filename: string) => `${CATALOGUE_ASSET_BASE}/${encodeURIComponent(filename)}`
-
-export const catalogue: Product[] = [
+export const catalogue: CatalogueProduct[] = [
   {
-    id: 'wpc-exterior-panel',
-    name: 'WPC Exterior Panel',
-    category: 'WPC Panels',
-    finish: 'Exterior Grade',
-    downloadUrl: asset('A4 Size WPC Exterior-1.pdf'),
-    image: wpcPanelImage,
+    id: 'wpc',
+    cat: 'Wall panels',
+    name: 'WPC Panels',
+    img: wpcPanel,
+    desc: 'Weather-resistant wood-plastic composite panels built for exterior cladding and facades, plus fluted panels for interiors.',
+    docs: [
+      ['WPC Exterior Panel', 'A4 Size WPC Exterior-1.pdf'],
+      ['WPC Interior Fluted Panel', 'WPC Interior Fluted Panel.pdf'],
+    ],
   },
   {
-    id: 'wpc-interior-fluted-panel',
-    name: 'WPC Interior Fluted Panel',
-    category: 'WPC Panels',
-    finish: 'Interior Grade',
-    downloadUrl: asset('WPC Interior Fluted Panel.pdf'),
-    image: wpcPanelImage,
+    id: 'stone',
+    cat: 'Wall panels',
+    name: 'Stone Panel',
+    img: stonePanel,
+    desc: 'Lightweight decorative stone-finish panels for striking interior and exterior walls.',
+    docs: [['Stone Panel Catalogue', 'Stone Panel Catalog.pdf']],
   },
   {
-    id: 'arkceil-soffit',
-    name: 'ARKCEIL Soffit Panel',
-    category: 'Soffit Panel',
-    finish: 'Ventilated',
-    downloadUrl: asset('ARKCEIL_SOFFIT.pdf'),
-    image: soffitPanelImage,
+    id: 'poly',
+    cat: 'Wall panels',
+    name: 'Polygranite Panels',
+    img: polygranite,
+    desc: 'The luxury polygranite collection: marble-look sheets for walls and feature surfaces.',
+    docs: [['Polygranite Sheet', '1. Polygranite Sheet.pdf']],
   },
   {
-    id: 'stone-panel-catalog',
-    name: 'Stone Panel Catalogue',
-    category: 'Stone Panel',
-    finish: 'Decorative Finish',
-    downloadUrl: asset('Stone Panel Catalog.pdf'),
-    image: stonePanelImage,
+    id: 'dec',
+    cat: 'Wall panels',
+    name: 'Decorative Panels',
+    img: decorMarble,
+    more: [decorOak, decorCharcoal],
+    desc: 'Estella Decor wall panels in marble, fluted wood and glitter finishes, for TV walls and feature walls.',
+    docs: [
+      ['Estella Decor Crystal Series', 'Estella Decor Crystal Series.pdf'],
+      ['Estella Decor Pixie Collection', 'Estella Decor Pixie Collection.pdf'],
+      ['Estella Decor Goldfinch Collection', 'Estella decor Goldfinch Collection(1).pdf'],
+      ['Glitter Pattern', 'Glitter Pattern.pdf'],
+    ],
   },
   {
-    id: 'stone-coated-steel-roofing',
-    name: 'Stone Coated Steel Roofing',
-    category: 'Stone Coated Steel Roofing',
-    finish: 'Roofing Sheet',
-    downloadUrl: asset('stone coated steel Roofing-1.pdf'),
-    image: steelRoofingImage,
-  },
-  {
-    id: 'polygranite-sheet',
-    name: 'Polygranite Sheet',
-    category: 'Polygranite Panels',
-    finish: 'Granite Finish',
-    downloadUrl: asset('1. Polygranite Sheet.pdf'),
-    image: polygraniteImage,
-  },
-  {
-    id: 'estella-decor-crystal-series',
-    name: 'Estella Decor Crystal Series',
-    category: 'Decorative Panels',
-    finish: 'Crystal Series',
-    downloadUrl: asset('Estella Decor Crystal Series.pdf'),
-    image: DecorativePanels1,
-  },
-  {
-    id: 'estella-decor-pixie-collection',
-    name: 'Estella Decor Pixie Collection',
-    category: 'Decorative Panels',
-    finish: 'Pixie Collection',
-    downloadUrl: asset('Estella Decor Pixie Collection.pdf'), 
-    image: DecorativePanels3,
-  },
-  {
-    id: 'estella-decor-goldfinch-collection',
-    name: 'Estella Decor Goldfinch Collection',
-    category: 'Decorative Panels',
-    finish: 'Goldfinch Collection',
-    downloadUrl: asset('Estella decor Goldfinch Collection(1).pdf'),
-    image: DecorativePanels2,
-  },
-  {
-    id: 'glitter-pattern',
-    name: 'Glitter Pattern',
-    category: 'Decorative Panels',
-    finish: 'Glitter Finish',
-    downloadUrl: asset('Glitter Pattern.pdf'),
-  },
-  {
-    id: 'gp-flooring-brochure',
-    name: 'GP Flooring Brochure',
-    category: 'Flooring',
-    finish: 'Brochure',
-    downloadUrl: asset('GP_FlooringBrochure.pdf'),
-    image: Flooring,
-  },
-  {
-    id: 'spc-flooring-catalog',
-    name: 'SPC Flooring Catalogue',
-    category: 'Flooring',
-    finish: 'SPC',
-    downloadUrl: asset('SPC Flooring Catalog.pdf'),
-    image: Flooring,
-  },
-  {
-    id: 'herringbone-flooring',
-    name: 'Stunning Herringbone Flooring',
-    category: 'Flooring',
-    finish: 'Herringbone',
-    downloadUrl: asset('ST - STUNNING Herringbone Flooring.pdf'),
-  },
-  {
-    id: 'pvc-partition',
+    id: 'pvc',
+    cat: 'Wall panels',
     name: 'PVC Partition',
-    category: 'PVC Partition',
-    finish: 'Partition Panel',
-    downloadUrl: asset('PVC Partition.pdf'),
-    image: pvc,
+    img: pvc,
+    desc: 'Wood-finish PVC panels for partitions.',
+    docs: [['PVC Partition', 'PVC Partition.pdf']],
   },
-  // {
-  //   id: 'arise-folder',
-  //   name: 'ARISE Folder',
-  //   category: 'ARISE Folder',
-  //   finish: 'Catalogue',
-  //   downloadUrl: asset('ARISE FOLDER PDF.pdf'),
-  // },
-  // {
-  //   id: 'aryan-aghara',
-  //   name: 'Aryan Aghara',
-  //   category: 'Aryan Aghara',
-  //   finish: 'Catalogue',
-  //   downloadUrl: asset('Aryan Aghara.pdf'),
-  // },
+  {
+    id: 'soffit',
+    cat: 'Ceiling & roofing',
+    name: 'Soffit Panel',
+    img: soffitPanel,
+    desc: 'Ventilated soffit panels that protect eaves while keeping air flowing freely.',
+    docs: [['ARKCEIL Soffit Panel', 'ARKCEIL_SOFFIT.pdf']],
+  },
+  {
+    id: 'roof',
+    cat: 'Ceiling & roofing',
+    name: 'Stone Coated Steel Roofing',
+    img: steelRoofing,
+    desc: 'Durable stone-coated steel roofing sheets that pair strength with style.',
+    docs: [['Stone Coated Steel Roofing', 'stone coated steel Roofing-1.pdf']],
+  },
+  {
+    id: 'floor',
+    cat: 'Flooring',
+    name: 'Flooring',
+    img: flooring,
+    desc: 'GP, SPC and herringbone flooring.',
+    docs: [
+      ['GP Flooring Brochure', 'GP_FlooringBrochure.pdf'],
+      ['SPC Flooring Catalogue', 'SPC Flooring Catalog.pdf'],
+      ['Stunning Herringbone Flooring', 'ST - STUNNING Herringbone Flooring.pdf'],
+    ],
+  },
 ]

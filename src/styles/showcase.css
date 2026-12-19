@@ -1,0 +1,111 @@
+/* ---- the pinned stage ---- */
+.stage { position: relative; height: 880svh; }
+.pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #e2e2e2; perspective: 1800px; }
+.page {
+  position: absolute; inset: calc(var(--hd) + 2.2vh) 3vw 3vh; background: var(--bg); transform-origin: 50% 50%;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.06);
+  will-change: transform; overflow: hidden; animation: fade 0.6s both;
+}
+.sheet { position: absolute; inset: 0 0 0 clamp(48px, 6vw, 96px); }
+
+/* left rail */
+.rail {
+  position: absolute; left: 0; top: 0; bottom: 0; width: clamp(48px, 6vw, 96px); z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4vh; gap: 18px;
+}
+.rail a {
+  writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(14px, 1.3vw, 18px); font-weight: 500;
+  display: flex; gap: 12px; align-items: center; white-space: nowrap; color: var(--ink); text-decoration: none;
+}
+.rail .count {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ink); color: #fff; font-size: 11px; transform: rotate(90deg); opacity: 0; transition: opacity 0.3s;
+}
+.rail .count.on { opacity: 1; }
+.rail i { display: block; width: 1px; height: 24vh; background: var(--line); }
+
+/* the title in the middle */
+.title { position: absolute; left: 50%; top: 6%; transform: translateX(-50%); text-align: center; width: min(38vw, 520px); z-index: 3; }
+.title h1 { margin: 0; font-weight: 800; font-size: clamp(30px, 3.9vw, 64px); line-height: 1; letter-spacing: -0.01em; }
+.title h1 span { display: block; overflow: hidden; }
+.title h1 span b { display: block; font-weight: inherit; }
+.title p { margin: 1.1em auto 0; font-size: clamp(12px, 1.05vw, 16px); line-height: 1.45; max-width: 26em; }
+
+/* product cards: the loop sets transform/width/height */
+.card {
+  position: absolute; left: 0; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  border-bottom: 1px solid var(--line); container-type: size; will-change: transform; z-index: 2;
+}
+.card .ph { display: grid; overflow: hidden; margin: 0 3cqh 3cqh 0; }
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.card .cap {
+  border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between;
+  padding: 2cqh 0 4cqh 2.6cqh; width: calc(18cqh + 20px); font-size: clamp(9px, 5.2cqh, 17px); line-height: 1.25;
+}
+.card .cap .nm { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+
+/* the detail view */
+.panel {
+  position: absolute; left: 0; top: 0; background: linear-gradient(160deg, #eeeeee, #e6e6e6 70%, #ebebeb);
+  overflow: hidden; z-index: 4; opacity: 0;
+}
+.panel .hero { position: absolute; inset: 0; opacity: 0; }
+.panel .cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.panel .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.gal { position: absolute; left: 8%; right: 8%; bottom: 5%; display: flex; align-items: center; gap: 2.5%; opacity: 0; }
+.gal .th { flex: 1; max-width: 96px; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: #fff; }
+.gal .th img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.6); }
+.gal .ar { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #fff; font-size: 14px; }
+.gal .ar.dk { background: var(--ink); color: #fff; }
+
+.info { position: absolute; opacity: 0; z-index: 4; }
+.info .pr { font-size: clamp(14px, 1.2vw, 18px); }
+.info .nm { margin-top: 1.1em; font-size: clamp(15px, 1.3vw, 20px); font-weight: 500; line-height: 1.2; }
+.info .mt { color: var(--mute); font-size: clamp(13px, 1.1vw, 17px); }
+.info .add { margin-top: 2.4em; text-decoration: underline; text-underline-offset: 4px; font-size: clamp(14px, 1.15vw, 17px); min-height: 44px; }
+.sw { position: absolute; display: flex; gap: 14px; opacity: 0; z-index: 4; }
+.sw button { display: grid; gap: 6px; font-size: 12px; text-align: left; }
+.sw .bx {
+  width: clamp(56px, 5.6vw, 88px); aspect-ratio: 3 / 4; border-radius: 10px; background: #efefef; overflow: hidden;
+  border: 1.5px solid transparent; transition: border-color 0.3s;
+}
+.sw .bx img { width: 100%; height: 100%; object-fit: cover; }
+.sw button[aria-pressed='true'] .bx { border-color: var(--ink); }
+
+.vt {
+  position: absolute; top: 0; bottom: 0; display: flex; gap: clamp(10px, 1.4vw, 22px);
+  padding-left: clamp(10px, 1.4vw, 22px); border-left: 1px solid var(--line); z-index: 4;
+}
+.vt h2, .vt small { writing-mode: vertical-rl; margin: 0; white-space: nowrap; }
+.vt h2 { font-weight: 500; font-size: clamp(32px, 5.2vh, 72px); line-height: 1; letter-spacing: 0.02em; clip-path: inset(0 0 100% 0); }
+.vt small { font-size: clamp(12px, 1.6vh, 16px); opacity: 0; }
+
+/* hidden layout targets the loop reads */
+.slot { position: absolute; pointer-events: none; visibility: hidden; }
+.s-tl { left: 4%; top: 7%; width: 22%; height: 31%; }
+.s-tr { left: 72%; top: 6%; width: 24%; height: 29%; }
+.s-bl { left: 11%; top: 47%; width: 36%; height: 46%; }
+.s-br { left: 56%; top: 50%; width: 30%; height: 38%; }
+.s-panel { left: calc(-1 * clamp(48px, 6vw, 96px)); top: 0; width: calc(48% + clamp(48px, 6vw, 96px)); height: 100%; }
+.t-info { left: 52%; top: 7%; }
+.t-sw { left: 52%; bottom: 4vh; }
+.t-vt { right: 3%; }
+
+@media (max-width: 760px) {
+  .stage { height: 900svh; }
+  .sheet { left: 44px; }
+  .rail { width: 44px; }
+  .title { top: 4%; width: 84%; }
+  .page { inset: calc(var(--hd) + 8px) 8px 8px; }
+  .s-tl { left: 2%; top: 25%; width: 46%; height: 22%; }
+  .s-tr { left: 52%; top: 25%; width: 46%; height: 22%; }
+  .s-bl { left: 2%; top: 52%; width: 58%; height: 30%; }
+  .s-br { left: 58%; top: 58%; width: 40%; height: 24%; }
+  .s-panel { left: -44px; top: 0; width: calc(100% + 44px); height: 56%; }
+  .t-info { left: 4%; top: 59%; max-width: 66%; }
+  .t-sw { left: 4%; bottom: 3vh; }
+  .info .add { margin-top: 0.6em; }
+  .t-vt { right: 2%; }
+  .vt { top: 57%; bottom: 3vh; }
+  .vt h2 { font-size: clamp(20px, 2.9vh, 30px); }
+}
